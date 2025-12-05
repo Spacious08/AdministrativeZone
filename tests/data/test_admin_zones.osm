@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="test-generator">
+  <!--
+    Fichier OSM de test pour les zones administratives
+
+    Hiérarchie créée:
+    - TestCountry (level 2) - ID relation 1
+      - TestRegion (level 4) - ID relation 2
+        - TestCity (level 8) - ID relation 3
+      - TestRegion2 (level 4) - ID relation 4
+    - OrphanZone (level 6) - ID relation 5 (pas de parent)
+    - NoNameZone (level 4) - ID relation 6 (devrait être rejetée)
+    - SmallZone (level 8) - ID relation 7 (aire < 100m², rejetée)
+
+    Coordonnées approximatives (fictives, style France):
+    - Country: 0,42 -> 8,50 (grand rectangle)
+    - Region: 1,43 -> 4,47
+    - City: 2,44 -> 3,46
+    - Region2: 5,43 -> 7,47
+    - Orphan: 10,50 -> 11,51 (en dehors du pays)
+  -->
+
+  <!-- ============================================== -->
+  <!-- NODES pour les polygones                       -->
+  <!-- ============================================== -->
+
+  <!-- TestCountry outer ring (level 2) -->
+  <node id="101" lat="42.0" lon="0.0"/>
+  <node id="102" lat="42.0" lon="8.0"/>
+  <node id="103" lat="50.0" lon="8.0"/>
+  <node id="104" lat="50.0" lon="0.0"/>
+
+  <!-- TestRegion outer ring (level 4) -->
+  <node id="201" lat="43.0" lon="1.0"/>
+  <node id="202" lat="43.0" lon="4.0"/>
+  <node id="203" lat="47.0" lon="4.0"/>
+  <node id="204" lat="47.0" lon="1.0"/>
+
+  <!-- TestCity outer ring (level 8) -->
+  <node id="301" lat="44.0" lon="2.0"/>
+  <node id="302" lat="44.0" lon="3.0"/>
+  <node id="303" lat="46.0" lon="3.0"/>
+  <node id="304" lat="46.0" lon="2.0"/>
+
+  <!-- TestRegion2 outer ring (level 4) -->
+  <node id="401" lat="43.0" lon="5.0"/>
+  <node id="402" lat="43.0" lon="7.0"/>
+  <node id="403" lat="47.0" lon="7.0"/>
+  <node id="404" lat="47.0" lon="5.0"/>
+
+  <!-- OrphanZone outer ring (level 6, outside country) -->
+  <node id="501" lat="50.0" lon="10.0"/>
+  <node id="502" lat="50.0" lon="11.0"/>
+  <node id="503" lat="51.0" lon="11.0"/>
+  <node id="504" lat="51.0" lon="10.0"/>
+
+  <!-- NoNameZone outer ring (level 4, missing name tag) -->
+  <node id="601" lat="48.0" lon="1.0"/>
+  <node id="602" lat="48.0" lon="2.0"/>
+  <node id="603" lat="49.0" lon="2.0"/>
+  <node id="604" lat="49.0" lon="1.0"/>
+
+  <!-- SmallZone outer ring (level 8, very small ~1m²) -->
+  <node id="701" lat="45.0" lon="6.0"/>
+  <node id="702" lat="45.0" lon="6.00001"/>
+  <node id="703" lat="45.00001" lon="6.00001"/>
+  <node id="704" lat="45.00001" lon="6.0"/>
+
+  <!-- TestCityWithHole - ville avec un trou (inner ring) -->
+  <node id="801" lat="43.5" lon="5.5"/>
+  <node id="802" lat="43.5" lon="6.5"/>
+  <node id="803" lat="46.5" lon="6.5"/>
+  <node id="804" lat="46.5" lon="5.5"/>
+  <!-- Inner ring (hole) -->
+  <node id="811" lat="44.5" lon="5.8"/>
+  <node id="812" lat="44.5" lon="6.2"/>
+  <node id="813" lat="45.5" lon="6.2"/>
+  <node id="814" lat="45.5" lon="5.8"/>
+
+  <!-- Nodes for road segments (for segment-zone association tests) -->
+  <node id="901" lat="45.0" lon="2.5"/>  <!-- Inside TestCity -->
+  <node id="902" lat="45.5" lon="2.5"/>  <!-- Inside TestCity -->
+  <node id="903" lat="44.0" lon="1.5"/>  <!-- Inside TestRegion but outside TestCity -->
+  <node id="904" lat="44.5" lon="1.5"/>  <!-- Inside TestRegion but outside TestCity -->
+  <node id="905" lat="48.5" lon="7.5"/>  <!-- Inside TestCountry but outside regions -->
+  <node id="906" lat="49.0" lon="7.5"/>  <!-- Inside TestCountry but outside regions -->
+  <node id="907" lat="55.0" lon="15.0"/> <!-- Outside everything -->
+  <node id="908" lat="55.5" lon="15.0"/> <!-- Outside everything -->
+
+  <!-- ============================================== -->
+  <!-- WAYS pour les boundaries                       -->
+  <!-- ============================================== -->
+
+  <!-- TestCountry boundary way -->
+  <way id="1001">
+    <nd ref="101"/>
+    <nd ref="102"/>
+    <nd ref="103"/>
+    <nd ref="104"/>
+    <nd ref="101"/>
+  </way>
+
+  <!-- TestRegion boundary way -->
+  <way id="1002">
+    <nd ref="201"/>
+    <nd ref="202"/>
+    <nd ref="203"/>
+    <nd ref="204"/>
+    <nd ref="201"/>
+  </way>
+
+  <!-- TestCity boundary way -->
+  <way id="1003">
+    <nd ref="301"/>
+    <nd ref="302"/>
+    <nd ref="303"/>
+    <nd ref="304"/>
+    <nd ref="301"/>
+  </way>
+
+  <!-- TestRegion2 boundary way -->
+  <way id="1004">
+    <nd ref="401"/>
+    <nd ref="402"/>
+    <nd ref="403"/>
+    <nd ref="404"/>
+    <nd ref="401"/>
+  </way>
+
+  <!-- OrphanZone boundary way -->
+  <way id="1005">
+    <nd ref="501"/>
+    <nd ref="502"/>
+    <nd ref="503"/>
+    <nd ref="504"/>
+    <nd ref="501"/>
+  </way>
+
+  <!-- NoNameZone boundary way -->
+  <way id="1006">
+    <nd ref="601"/>
+    <nd ref="602"/>
+    <nd ref="603"/>
+    <nd ref="604"/>
+    <nd ref="601"/>
+  </way>
+
+  <!-- SmallZone boundary way -->
+  <way id="1007">
+    <nd ref="701"/>
+    <nd ref="702"/>
+    <nd ref="703"/>
+    <nd ref="704"/>
+    <nd ref="701"/>
+  </way>
+
+  <!-- TestCityWithHole outer boundary way -->
+  <way id="1008">
+    <nd ref="801"/>
+    <nd ref="802"/>
+    <nd ref="803"/>
+    <nd ref="804"/>
+    <nd ref="801"/>
+  </way>
+
+  <!-- TestCityWithHole inner boundary way (hole) -->
+  <way id="1009">
+    <nd ref="811"/>
+    <nd ref="812"/>
+    <nd ref="813"/>
+    <nd ref="814"/>
+    <nd ref="811"/>
+  </way>
+
+  <!-- Road ways for segment tests -->
+  <way id="2001">
+    <nd ref="901"/>
+    <nd ref="902"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Rue de la Ville"/>
+  </way>
+
+  <way id="2002">
+    <nd ref="903"/>
+    <nd ref="904"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="name" v="Route Régionale"/>
+  </way>
+
+  <way id="2003">
+    <nd ref="905"/>
+    <nd ref="906"/>
+    <tag k="highway" v="primary"/>
+    <tag k="name" v="Route Nationale"/>
+  </way>
+
+  <way id="2004">
+    <nd ref="907"/>
+    <nd ref="908"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="name" v="Autoroute Externe"/>
+  </way>
+
+  <!-- ============================================== -->
+  <!-- RELATIONS pour les zones administratives       -->
+  <!-- ============================================== -->
+
+  <!-- TestCountry (level 2) -->
+  <relation id="1">
+    <member type="way" ref="1001" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="2"/>
+    <tag k="name" v="TestCountry"/>
+    <tag k="name:en" v="Test Country"/>
+    <tag k="ISO3166-1" v="TC"/>
+  </relation>
+
+  <!-- TestRegion (level 4) -->
+  <relation id="2">
+    <member type="way" ref="1002" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="4"/>
+    <tag k="name" v="TestRegion"/>
+    <tag k="name:en" v="Test Region"/>
+  </relation>
+
+  <!-- TestCity (level 8) -->
+  <relation id="3">
+    <member type="way" ref="1003" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="8"/>
+    <tag k="name" v="TestCity"/>
+    <tag k="name:en" v="Test City"/>
+    <tag k="population" v="50000"/>
+  </relation>
+
+  <!-- TestRegion2 (level 4) -->
+  <relation id="4">
+    <member type="way" ref="1004" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="4"/>
+    <tag k="name" v="TestRegion2"/>
+  </relation>
+
+  <!-- OrphanZone (level 6, outside country - will be orphan) -->
+  <relation id="5">
+    <member type="way" ref="1005" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="6"/>
+    <tag k="name" v="OrphanZone"/>
+  </relation>
+
+  <!-- NoNameZone (level 4, missing name - should be rejected) -->
+  <relation id="6">
+    <member type="way" ref="1006" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="4"/>
+    <!-- No name tag! -->
+  </relation>
+
+  <!-- SmallZone (level 8, very small area - should be rejected) -->
+  <relation id="7">
+    <member type="way" ref="1007" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="8"/>
+    <tag k="name" v="SmallZone"/>
+  </relation>
+
+  <!-- TestCityWithHole (level 8, has inner ring) -->
+  <relation id="8">
+    <member type="way" ref="1008" role="outer"/>
+    <member type="way" ref="1009" role="inner"/>
+    <tag k="type" v="multipolygon"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="8"/>
+    <tag k="name" v="TestCityWithHole"/>
+  </relation>
+
+  <!-- Zone with boundary tag missing but admin_level present (QC warning) -->
+  <relation id="9">
+    <member type="way" ref="1002" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <!-- boundary=administrative tag missing! -->
+    <tag k="admin_level" v="6"/>
+    <tag k="name" v="NoBoundaryTagZone"/>
+  </relation>
+
+</osm>
